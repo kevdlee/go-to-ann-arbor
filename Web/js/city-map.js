@@ -1701,6 +1701,16 @@ class CityMapSystem {
       drawWaypoint(ctx, wx, wy, 4.5);
     }
 
+    // The active time trial's route, drawn above the street layer while the map remains open.
+    if (r.raceRoute?.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = '#39d3ff'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(57,211,255,.75)'; ctx.shadowBlur = 5;
+      ctx.beginPath();
+      r.raceRoute.forEach((p, i) => { const x = toX(p.x), y = toY(p.z); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.stroke(); ctx.restore();
+    }
+
     // Landmark blips
     for (const lm of LANDMARKS) {
       const lx = toX(lm.x);
